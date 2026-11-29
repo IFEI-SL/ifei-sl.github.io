@@ -70,6 +70,9 @@ button {
 .status { font-size: 13px; color: #198754; font-weight: bold; }
 #message { margin: 12px 0; font-weight: bold; }
 .back { color: white; }
+.photo-preview { display: none; margin-top: 12px; max-width: 180px; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #dce3e8; }
+.member-photo { display: block; width: 110px; height: 110px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid #dce3e8; }
+.help-text { color: #526579; font-size: 13px; margin: 6px 0 0; line-height: 1.45; }
 </style>
 </head>
 
@@ -96,8 +99,14 @@ button {
         <label for="memberBio">Biography / Description</label>
         <textarea id="memberBio"></textarea>
 
-        <label for="memberPhoto">Photo URL (Optional)</label>
+        <label for="memberPhotoFile">Upload Team Member Photo (Optional)</label>
+        <input id="memberPhotoFile" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="help-text">Accepted formats: JPG, PNG or WebP. Maximum file size: 6 MB. The photo will be uploaded to the IFEI-SL team photo storage.</p>
+        <img id="photoPreview" class="photo-preview" alt="Selected team member photo preview">
+
+        <label for="memberPhoto">Or enter a Photo URL (Optional)</label>
         <input id="memberPhoto" type="url" placeholder="https://example.com/photo.jpg">
+        <p class="help-text">If you select a photo file, it will be used instead of the URL above.</p>
 
         <label for="memberOrder">Display Order</label>
         <input id="memberOrder" type="number" min="0" value="0">
@@ -130,6 +139,11 @@ const message = document.getElementById("message");
 const teamList = document.getElementById("teamList");
 const saveButton = document.getElementById("saveButton");
 const cancelButton = document.getElementById("cancelButton");
+const photoFileInput = document.getElementById("memberPhotoFile");
+const photoPreview = document.getElementById("photoPreview");
+const PHOTO_BUCKET = "ifei-team-photos";
+const MAX_PHOTO_SIZE = 6 * 1024 * 1024;
+let previewObjectUrl = null;
 
 let editingId = null;
 let members = [];
@@ -179,6 +193,16 @@ function renderMembers() {
         const card = document.createElement("div");
         card.className = "member";
 
+        if (member.photo_url) {
+            const photo = document.createElement("img");
+            photo.className = "member-photo";
+            photo.src = member.photo_url;
+            photo.alt = (member.name || "Team member") + " photo";
+            photo.loading = "lazy";
+            photo.onerror = () => photo.remove();
+            card.appendChild(photo);
+        }
+
         const name = document.createElement("h3");
         name.textContent = member.name || "";
 
@@ -214,43 +238,142 @@ function renderMembers() {
     });
 }
 
-form.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    saveButton.disabled = true;
-    showMessage("Saving...");
-
-    const record = {
-        name: document.getElementById("memberName").value.trim(),
-        position: document.getElementById("memberPosition").value.trim(),
-        bio: document.getElementById("memberBio").value.trim(),
-        photo_url: document.getElementById("memberPhoto").value.trim() || null,
-        display_order: Number(document.getElementById("memberOrder").value) || 0
-    };
-
-    let result;
-
-    if (editingId) {
-        result = await db
-            .from("ifei_team_members")
-            .update(record)
-            .eq("id", editingId);
-    } else {
-        result = await db
-            .from("ifei_team_members")
-            .insert(record);
-    }
-
-    saveButton.disabled = false;
-
-    if (result.error) {
-        showMessage("Error: " + result.error.message, true);
+photoFileInput.addEventListener("change", () => {
+    const file = photoFileInput.files && photoFileInput.files[0];
+    if (!file) {
+        clearPhotoPreview();
         return;
     }
 
-    showMessage(editingId ? "Team member updated." : "Team member added.");
-    resetForm();
-    await loadMembers();
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+        photoFileInput.value = "";
+        clearPhotoPreview();
+        showMessage("Please choose a JPG, PNG or WebP image.", true);
+        return;
+    }
+    if (file.size > MAX_PHOTO_SIZE) {
+        photoFileInput.value = "";
+        clearPhotoPreview();
+        showMessage("The photo is larger than 6 MB. Please choose a smaller image.", true);
+        return;
+    }
+
+    clearPhotoPreview();
+    previewObjectUrl = URL.createObjectURL(file);
+    photoPreview.src = previewObjectUrl;
+    photoPreview.style.display = "block";
+    showMessage("Photo selected. It will upload when you save the team member.");
+});
+
+document.getElementById("memberPhoto").addEventListener("input", event => {
+    if (photoFileInput.files && photoFileInput.files.length) return;
+    const url = event.target.value.trim();
+    clearPhotoPreview();
+    if (url) {
+        photoPreview.src = url;
+        photoPreview.style.display = "block";
+        photoPreview.onerror = () => { photoPreview.style.display = "none"; };
+        photoPreview.onload = () => { photoPreview.style.display = "block"; };
+    }
+});
+
+function clearPhotoPreview() {
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+    }
+    photoPreview.removeAttribute("src");
+    photoPreview.style.display = "none";
+    photoPreview.onerror = null;
+    photoPreview.onload = null;
+}
+
+async function uploadTeamPhoto(file) {
+    const allowedTypes = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+    };
+
+    if (!file || !allowedTypes[file.type]) {
+        throw new Error("Please choose a JPG, PNG or WebP image.");
+    }
+    if (file.size > MAX_PHOTO_SIZE) {
+        throw new Error("The photo is larger than 6 MB. Please choose a smaller image.");
+    }
+
+    const uniqueName = "team-" + crypto.randomUUID() + "." + allowedTypes[file.type];
+    const { data, error } = await db.storage
+        .from(PHOTO_BUCKET)
+        .upload(uniqueName, file, {
+            cacheControl: "3600",
+            contentType: file.type,
+            upsert: false
+        });
+
+    if (error) {
+        throw new Error("Photo upload failed: " + error.message);
+    }
+
+    const { data: publicData } = db.storage
+        .from(PHOTO_BUCKET)
+        .getPublicUrl(data.path);
+
+    if (!publicData || !publicData.publicUrl) {
+        throw new Error("The photo uploaded, but its public URL could not be created.");
+    }
+    return publicData.publicUrl;
+}
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    saveButton.disabled = true;
+
+    try {
+        showMessage("Preparing to save...");
+        let photoUrl = document.getElementById("memberPhoto").value.trim() || null;
+        const selectedFile = photoFileInput.files && photoFileInput.files[0];
+
+        if (selectedFile) {
+            showMessage("Uploading team member photo...");
+            photoUrl = await uploadTeamPhoto(selectedFile);
+        }
+
+        const record = {
+            name: document.getElementById("memberName").value.trim(),
+            position: document.getElementById("memberPosition").value.trim(),
+            bio: document.getElementById("memberBio").value.trim(),
+            photo_url: photoUrl,
+            display_order: Number(document.getElementById("memberOrder").value) || 0
+        };
+
+        showMessage("Saving team member...");
+        let result;
+
+        if (editingId) {
+            result = await db
+                .from("ifei_team_members")
+                .update(record)
+                .eq("id", editingId);
+        } else {
+            result = await db
+                .from("ifei_team_members")
+                .insert(record);
+        }
+
+        if (result.error) {
+            throw new Error(result.error.message);
+        }
+
+        showMessage(editingId ? "Team member updated." : "Team member added.");
+        resetForm();
+        await loadMembers();
+    } catch (error) {
+        showMessage("Error: " + (error.message || "Unable to save the team member."), true);
+    } finally {
+        saveButton.disabled = false;
+    }
 });
 
 function editMember(id) {
@@ -263,6 +386,13 @@ function editMember(id) {
     document.getElementById("memberPosition").value = member.position || "";
     document.getElementById("memberBio").value = member.bio || "";
     document.getElementById("memberPhoto").value = member.photo_url || "";
+    photoFileInput.value = "";
+    clearPhotoPreview();
+    if (member.photo_url) {
+        photoPreview.src = member.photo_url;
+        photoPreview.style.display = "block";
+        photoPreview.onerror = () => { photoPreview.style.display = "none"; };
+    }
     document.getElementById("memberOrder").value = member.display_order ?? 0;
 
     document.getElementById("formHeading").textContent = "Edit Team Member";
@@ -274,6 +404,8 @@ function editMember(id) {
 
 function resetForm() {
     form.reset();
+    photoFileInput.value = "";
+    clearPhotoPreview();
     editingId = null;
     document.getElementById("formHeading").textContent = "Add Team Member";
     saveButton.textContent = "Save Team Member";
