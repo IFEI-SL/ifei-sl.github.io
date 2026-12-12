@@ -168,10 +168,7 @@ nav a:hover {
     min-height: 560px;
     display: flex;
     align-items: center;
-    background:
-        linear-gradient(90deg, #092b40ed, #123b56bd),
-        url("ifei-community-hero.jpg")
-        center/cover;
+    background: url("ifei-group-photo.jpg") center/cover no-repeat;
     color: white;
 }
 
@@ -474,6 +471,35 @@ nav a:hover {
     text-align: center;
 }
 
+.branches-section {
+    background: #f5f8fa;
+}
+.branch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.branch-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green);
+    border-radius: 13px;
+    box-shadow: var(--card-shadow);
+}
+.branch-card h3 {
+    margin-bottom: 10px;
+    color: var(--blue);
+    font-size: 21px;
+}
+.branch-card p { color: var(--muted); }
+.branch-card.next-branch {
+    border-top-color: var(--gold);
+    background: #fffdf8;
+}
+
 .contact {
     background: var(--blue);
     color: white;
@@ -553,6 +579,7 @@ footer p {
 @media(max-width: 650px) {
     .about-grid,
     .vm-grid,
+    .branch-grid,
     .program-grid,
     .service-grid,
     .activity-grid,
@@ -671,9 +698,8 @@ nav a:hover, nav a:focus-visible {
     isolation: isolate;
     overflow: hidden;
     background:
-        linear-gradient(105deg, rgba(5, 30, 46, .96) 0%, rgba(9, 43, 64, .82) 48%, rgba(9, 43, 64, .35) 100%),
-        url("ifei-community-hero.jpg")
-        center 43% / cover no-repeat;
+        url("ifei-group-photo.jpg")
+        center center / cover no-repeat;
 }
 .hero::after {
     content: "";
@@ -709,9 +735,17 @@ nav a:hover, nav a:focus-visible {
 }
 .hero p {
     max-width: 700px;
-    color: rgba(255,255,255,.93);
+    color: #fff;
     font-size: clamp(16px, 1.6vw, 19px);
     line-height: 1.85;
+    text-shadow: 0 2px 7px rgba(0,0,0,.95), 0 1px 2px rgba(0,0,0,.95);
+}
+.hero h1 {
+    text-shadow: 0 3px 10px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.95);
+}
+.hero-label {
+    background: rgba(8, 40, 60, .58);
+    text-shadow: 0 1px 3px rgba(0,0,0,.8);
 }
 .btn {
     min-height: 49px;
@@ -1162,6 +1196,7 @@ a:focus-visible, button:focus-visible {
             <a href="#activities" onclick="closeMenu()">Activities</a>
             <a href="#services" onclick="closeMenu()">Services</a>
             <a href="#governance" onclick="closeMenu()">Governance</a>
+            <a href="#branches" onclick="closeMenu()">Branches</a>
             <a href="#contact" onclick="closeMenu()">Contact</a>
         </nav>
     </div>
@@ -1176,7 +1211,7 @@ a:focus-visible, button:focus-visible {
         <p>
             Creating inclusive financial and economic opportunities for
             persons with disabilities, women, young entrepreneurs and
-            underserved communities across Sierra Leone.
+            agribusiness farmers across Sierra Leone.
         </p>
         <a href="#about" class="btn btn-gold">Discover IFEI-SL</a>
         <a href="#programmes" class="btn btn-outline">Explore Our Programmes</a>
@@ -1578,6 +1613,24 @@ a:focus-visible, button:focus-visible {
         <br>
 
         <a href="#contact" class="btn btn-gold">Partner With IFEI</a>
+    </div>
+</section>
+
+<section class="section branches-section" id="branches">
+    <div class="container">
+        <div class="section-heading">
+            <span>WHERE WE WORK</span>
+            <h2>Our Branches</h2>
+            <p>Find information about IFEI-SL branch locations.</p>
+        </div>
+
+        <div class="branch-grid">
+            <article class="branch-card">
+                <h3>Makeni Branch</h3>
+                <p><strong>Location:</strong> Makeni, Bombali District, Sierra Leone</p>
+            </article>
+
+        </div>
     </div>
 </section>
 
