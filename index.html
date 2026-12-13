@@ -4,20 +4,20 @@
   <link rel="icon" type="image/png" href="https://ifei-sl.github.io/logo.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Inclusive Financial Empowerment Initiative Sierra Leone promotes financial inclusion, entrepreneurship, disability inclusion and sustainable livelihoods for underserved communities across Sierra Leone.">
+<meta name="description" content="IFEI-SL promotes financial inclusion, entrepreneurship, disability inclusion and sustainable livelihoods across Sierra Leone.">
 <meta name="author" content="Inclusive Financial Empowerment Initiative Sierra Leone">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ifei-sl.github.io/">
-
+​
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusive Financial Empowerment Initiative Sierra Leone">
 <meta property="og:title" content="Inclusive Financial Empowerment Initiative Sierra Leone">
 <meta property="og:description" content="Promoting financial inclusion, entrepreneurship, disability inclusion and sustainable livelihoods across Sierra Leone.">
 <meta property="og:url" content="https://ifei-sl.github.io/">
 <meta property="og:image" content="https://ifei-sl.github.io/logo.png">
-
+​
 <title>Inclusive Financial Empowerment Initiative Sierra Leone</title>
-
+​
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,12 +36,21 @@
         "+23275675449",
         "+23276724566"
       ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "439A Main Bai Bureh Road, Allen Town Market",
-        "addressLocality": "Freetown",
-        "addressCountry": "SL"
-      }
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "439A Main Bai Bureh Road, Allen Town Market",
+          "addressLocality": "Freetown",
+          "addressCountry": "SL"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Martin Bangura Streets",
+          "addressLocality": "Makeni",
+          "addressCountry": "SL",
+          "description": "Makeni branch"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -57,7 +66,7 @@
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+​
 <style>
 :root {
     --blue: #123b56;
@@ -69,29 +78,29 @@
     --light: #f5f7f8;
     --text: #344451;
 }
-
+​
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
+​
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 85px;
 }
-
+​
 body {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text);
     line-height: 1.7;
     background: var(--white);
 }
-
+​
 a {
     text-decoration: none;
 }
-
+​
 header {
     background: var(--blue-dark);
     color: white;
@@ -100,7 +109,7 @@ header {
     z-index: 1000;
     box-shadow: 0 3px 12px #0002;
 }
-
+​
 .nav-container {
     max-width: 1200px;
     margin: auto;
@@ -110,14 +119,14 @@ header {
     align-items: center;
     gap: 20px;
 }
-
+​
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
     color: white;
 }
-
+​
 .brand img {
     width: 55px;
     height: 55px;
@@ -125,34 +134,34 @@ header {
     background: white;
     border-radius: 8px;
 }
-
+​
 .brand h2 {
     font-size: 21px;
     line-height: 1.2;
 }
-
+​
 .brand small {
     color: var(--gold);
     font-size: 11px;
 }
-
+​
 nav {
     display: flex;
     flex-wrap: wrap;
     gap: 17px;
     align-items: center;
 }
-
+​
 nav a {
     color: white;
     font-size: 13px;
     font-weight: bold;
 }
-
+​
 nav a:hover {
     color: var(--gold);
 }
-
+​
 .menu-button {
     display: none;
     background: transparent;
@@ -163,22 +172,25 @@ nav a:hover {
     font-size: 20px;
     cursor: pointer;
 }
-
+​
 .hero {
     min-height: 560px;
     display: flex;
     align-items: center;
-    background: url("ifei-group-photo.jpg") center/cover no-repeat;
+    background:
+        linear-gradient(90deg, #092b40ed, #123b56bd),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
     color: white;
 }
-
+​
 .hero-content {
     max-width: 1200px;
     width: 100%;
     padding: 80px 25px;
     margin: auto;
 }
-
+​
 .hero-label {
     display: inline-block;
     color: var(--gold);
@@ -186,20 +198,20 @@ nav a:hover {
     letter-spacing: 2px;
     margin-bottom: 20px;
 }
-
+​
 .hero h1 {
     font-size: clamp(36px, 6vw, 62px);
     max-width: 850px;
     line-height: 1.15;
     margin-bottom: 22px;
 }
-
+​
 .hero p {
     font-size: 18px;
     max-width: 680px;
     margin-bottom: 30px;
 }
-
+​
 .btn {
     display: inline-block;
     padding: 13px 25px;
@@ -208,35 +220,35 @@ nav a:hover {
     margin: 5px;
     transition: .2s;
 }
-
+​
 .btn-gold {
     background: var(--gold);
     color: var(--blue-dark);
 }
-
+​
 .btn-outline {
     border: 2px solid white;
     color: white;
 }
-
+​
 .btn:hover {
     transform: translateY(-3px);
 }
-
+​
 .section {
     padding: 75px 22px;
 }
-
+​
 .container {
     max-width: 1150px;
     margin: auto;
 }
-
+​
 .section-heading {
     text-align: center;
     margin-bottom: 42px;
 }
-
+​
 .section-heading span {
     color: var(--green);
     font-weight: bold;
@@ -244,77 +256,77 @@ nav a:hover {
     letter-spacing: 2px;
     font-size: 13px;
 }
-
+​
 .section-heading h2 {
     color: var(--blue);
     font-size: 34px;
     margin: 8px 0;
 }
-
+​
 .section-heading p {
     max-width: 700px;
     margin: auto;
 }
-
+​
 .about-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 45px;
     align-items: center;
 }
-
+​
 .about-grid h2 {
     color: var(--blue);
     font-size: 30px;
     margin-bottom: 18px;
 }
-
+​
 .about-panel {
     background: var(--green-light);
     padding: 32px;
     border-left: 5px solid var(--green);
     border-radius: 8px;
 }
-
+​
 .about-panel h3 {
     color: var(--blue);
     margin-bottom: 10px;
 }
-
+​
 .vision-mission {
     background: var(--blue);
     color: white;
 }
-
+​
 .vision-mission .section-heading h2 {
     color: white;
 }
-
+​
 .vm-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
-
+​
 .vm-card {
     padding: 32px;
     background: #ffffff12;
     border: 1px solid #ffffff30;
     border-radius: 9px;
 }
-
+​
 .vm-card h3 {
     color: var(--gold);
     font-size: 24px;
     margin-bottom: 12px;
 }
-
+​
 .program-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
-
+​
 .program-card {
     padding: 27px;
     border: 1px solid #e4e9ed;
@@ -323,46 +335,46 @@ nav a:hover {
     box-shadow: 0 5px 18px #123b560b;
     transition: .25s;
 }
-
+​
 .program-card:hover {
     transform: translateY(-5px);
     border-color: var(--gold);
     box-shadow: 0 8px 22px #123b561c;
 }
-
+​
 .program-icon {
     font-size: 35px;
     margin-bottom: 12px;
 }
-
+​
 .program-card h3 {
     color: var(--blue);
     font-size: 19px;
     margin-bottom: 12px;
 }
-
+​
 .services {
     background: var(--light);
 }
-
+​
 .service-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
-
+​
 .service-card {
     background: white;
     padding: 25px;
     border-radius: 8px;
     border-bottom: 4px solid var(--green);
 }
-
+​
 .service-card h3 {
     color: var(--blue);
     margin-bottom: 10px;
 }
-
+​
 .notice {
     margin-top: 30px;
     background: #fff8e9;
@@ -370,59 +382,59 @@ nav a:hover {
     padding: 20px;
     border-radius: 5px;
 }
-
+​
 .pathway {
     background: var(--blue-dark);
     color: white;
 }
-
+​
 .pathway .section-heading h2 {
     color: white;
 }
-
+​
 .pathway-steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
 }
-
+​
 .step {
     background: #ffffff12;
     padding: 22px;
     border-radius: 8px;
     border: 1px solid #ffffff25;
 }
-
+​
 .step strong {
     display: block;
     color: var(--gold);
     font-size: 22px;
     margin-bottom: 8px;
 }
-
+​
 .governance-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
 }
-
+​
 .person {
     padding: 22px;
     background: var(--light);
     border-radius: 8px;
     border-top: 4px solid var(--green);
 }
-
+​
 .person h3 {
     color: var(--blue);
     font-size: 17px;
 }
-
+​
 .person p {
     color: var(--green);
     font-size: 14px;
 }
-
+​
 .person img {
     width: 100%;
     max-width: 150px;
@@ -431,13 +443,13 @@ nav a:hover {
     border-radius: 8px;
     margin-bottom: 12px;
 }
-
+​
 .activity-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
-
+​
 .activity-card {
     background: white;
     border: 1px solid #e4e9ed;
@@ -445,7 +457,7 @@ nav a:hover {
     overflow: hidden;
     box-shadow: 0 5px 18px #123b560b;
 }
-
+​
 .activity-card img, .activity-card video, .activity-card iframe {
     display: block;
     width: 100%;
@@ -454,100 +466,71 @@ nav a:hover {
     background: #e9eef1;
     border: 0;
 }
-
+​
 .activity-card-content { padding: 20px; }
 .activity-card h3 { color: var(--blue); margin-bottom: 8px; }
 .activity-date { color: var(--green); font-size: 13px; margin-bottom: 8px; }
 .activity-placeholder { padding: 45px 20px; text-align: center; color: var(--blue); background: var(--light); font-size: 34px; }
 .dynamic-empty { text-align: center; padding: 25px; background: var(--light); border-radius: 8px; }
-
+​
 .partnership {
     background: var(--green-light);
 }
-
+​
 .partnership-content {
     max-width: 850px;
     margin: auto;
     text-align: center;
 }
-
-.branches-section {
-    background: #f5f8fa;
-}
-.branch-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    max-width: 900px;
-    margin: 0 auto;
-}
-.branch-card {
-    padding: 30px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--green);
-    border-radius: 13px;
-    box-shadow: var(--card-shadow);
-}
-.branch-card h3 {
-    margin-bottom: 10px;
-    color: var(--blue);
-    font-size: 21px;
-}
-.branch-card p { color: var(--muted); }
-.branch-card.next-branch {
-    border-top-color: var(--gold);
-    background: #fffdf8;
-}
-
+​
 .contact {
     background: var(--blue);
     color: white;
 }
-
+​
 .contact .section-heading h2 {
     color: white;
 }
-
+​
 .contact-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
-
+​
 .contact-card {
     padding: 25px;
     background: #ffffff12;
     border-radius: 8px;
     border: 1px solid #ffffff30;
 }
-
+​
 .contact-card h3 {
     color: var(--gold);
     margin-bottom: 10px;
 }
-
+​
 .contact-card a {
     color: white;
     overflow-wrap: anywhere;
 }
-
+​
 footer {
     background: #071f30;
     color: #dce5eb;
     padding: 35px 20px;
     text-align: center;
 }
-
+​
 footer strong {
     color: var(--gold);
 }
-
+​
 footer p {
     font-size: 14px;
     margin: 5px 0;
 }
-
+​
 @media(max-width: 900px) {
     nav {
         display: none;
@@ -560,26 +543,25 @@ footer p {
         flex-direction: column;
         align-items: flex-start;
     }
-
+​
     nav.open {
         display: flex;
     }
-
+​
     .menu-button {
         display: block;
     }
-
+​
     .program-grid,
     .service-grid,
     .activity-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
-
+​
 @media(max-width: 650px) {
     .about-grid,
     .vm-grid,
-    .branch-grid,
     .program-grid,
     .service-grid,
     .activity-grid,
@@ -588,41 +570,41 @@ footer p {
     .contact-grid {
         grid-template-columns: 1fr;
     }
-
+​
     .hero {
         min-height: 500px;
     }
-
+​
     .hero h1 {
         font-size: 39px;
     }
-
+​
     .section {
         padding: 55px 18px;
     }
-
+​
     .section-heading h2 {
         font-size: 28px;
     }
-
+​
     .brand h2 {
         font-size: 17px;
     }
-
+​
     .brand img {
         width: 45px;
         height: 45px;
     }
 }
-
-
-
+​
+​
+​
 /* ==========================================================
    IFEI-SL HOMEPAGE DESIGN UPDATE
    CSS-only presentation update. Existing content, IDs,
    Supabase queries and public management behaviour remain intact.
    ========================================================== */
-
+​
 :root {
     --blue: #123b56;
     --blue-dark: #08283c;
@@ -635,26 +617,26 @@ footer p {
     --line: #e3eaee;
     --card-shadow: 0 14px 34px rgba(8, 40, 60, .09);
 }
-
+​
 body {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     color: var(--text);
     line-height: 1.75;
     background: #fff;
 }
-
+​
 header {
     background: rgba(8, 40, 60, .98);
     border-bottom: 3px solid var(--gold);
     box-shadow: 0 8px 26px rgba(0, 0, 0, .15);
 }
-
+​
 .nav-container {
     max-width: 1380px;
     min-height: 86px;
     padding: 12px 30px;
 }
-
+​
 .brand { gap: 14px; }
 .brand img {
     width: 60px;
@@ -691,15 +673,16 @@ nav a:hover, nav a:focus-visible {
     border-radius: 8px;
     padding: 8px 13px;
 }
-
+​
 .hero {
     min-height: 640px;
     position: relative;
     isolation: isolate;
     overflow: hidden;
     background:
-        url("ifei-group-photo.jpg")
-        center center / cover no-repeat;
+        linear-gradient(105deg, rgba(5, 30, 46, .96) 0%, rgba(9, 43, 64, .82) 48%, rgba(9, 43, 64, .35) 100%),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=90")
+        center 43% / cover no-repeat;
 }
 .hero::after {
     content: "";
@@ -735,17 +718,9 @@ nav a:hover, nav a:focus-visible {
 }
 .hero p {
     max-width: 700px;
-    color: #fff;
+    color: rgba(255,255,255,.93);
     font-size: clamp(16px, 1.6vw, 19px);
     line-height: 1.85;
-    text-shadow: 0 2px 7px rgba(0,0,0,.95), 0 1px 2px rgba(0,0,0,.95);
-}
-.hero h1 {
-    text-shadow: 0 3px 10px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.95);
-}
-.hero-label {
-    background: rgba(8, 40, 60, .58);
-    text-shadow: 0 1px 3px rgba(0,0,0,.8);
 }
 .btn {
     min-height: 49px;
@@ -766,7 +741,7 @@ nav a:hover, nav a:focus-visible {
     background: rgba(255,255,255,.07);
 }
 .btn-outline:hover { background: rgba(255,255,255,.17); }
-
+​
 .section { padding: 92px 28px; }
 .container { max-width: 1240px; }
 .section-heading { margin-bottom: 50px; }
@@ -796,7 +771,7 @@ nav a:hover, nav a:focus-visible {
     max-width: 760px;
     color: var(--muted);
 }
-
+​
 #about { background: linear-gradient(180deg, #f5f8fa 0%, #fff 100%); }
 .about-grid { gap: 64px; }
 .about-grid h2 {
@@ -815,7 +790,7 @@ nav a:hover, nav a:focus-visible {
     box-shadow: var(--card-shadow);
 }
 .about-panel h3 { font-size: 24px; margin-bottom: 13px; }
-
+​
 .vision-mission {
     position: relative;
     overflow: hidden;
@@ -846,7 +821,7 @@ nav a:hover, nav a:focus-visible {
 }
 .vm-card h3 { font-size: 26px; }
 .vm-card p { color: rgba(255,255,255,.88); }
-
+​
 #programmes { background: #fff; }
 .program-grid { gap: 24px; }
 .program-card {
@@ -902,7 +877,7 @@ nav a:hover, nav a:focus-visible {
     color: #405766 !important;
     white-space: pre-line;
 }
-
+​
 .services { background: var(--light); }
 .service-grid { gap: 22px; }
 .service-card {
@@ -927,7 +902,7 @@ nav a:hover, nav a:focus-visible {
     background: #fff9ec;
     color: #5b503a;
 }
-
+​
 .pathway {
     background: linear-gradient(130deg, #08283c, #164c68);
 }
@@ -945,7 +920,7 @@ nav a:hover, nav a:focus-visible {
 }
 .step:hover { transform: translateY(-4px); background: rgba(255,255,255,.13); }
 .step strong { font-size: 28px; }
-
+​
 #activities { background: #fff; }
 .activity-grid { gap: 25px; }
 .activity-card {
@@ -980,7 +955,7 @@ nav a:hover, nav a:focus-visible {
     color: var(--muted);
 }
 .activities-note { max-width: 850px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 14px; }
-
+​
 #governance { background: #f5f8fa; }
 .governance-grid { gap: 20px; }
 .person {
@@ -997,13 +972,13 @@ nav a:hover, nav a:focus-visible {
 .person img { max-width: 170px; height: 170px; border-radius: 13px; }
 .person h3 { font-size: 17px; }
 .person p { line-height: 1.5; }
-
+​
 .partnership {
     background: linear-gradient(180deg, #eaf5ee, #f5faf7);
 }
 .partnership-content { max-width: 920px; }
 .partnership-content p { color: #4e6258; }
-
+​
 .contact {
     background: linear-gradient(135deg, #123b56, #08283c);
 }
@@ -1021,19 +996,19 @@ nav a:hover, nav a:focus-visible {
 .contact-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.12); }
 .contact-card h3 { font-size: 19px; }
 .contact-card p, .contact-card a { color: rgba(255,255,255,.92); }
-
+​
 footer {
     padding: 43px 20px;
     border-top: 3px solid var(--gold);
     background: #061c2a;
 }
 footer p { line-height: 1.7; }
-
+​
 a:focus-visible, button:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
 }
-
+​
 @media (max-width: 1050px) {
     .nav-container { padding-left: 20px; padding-right: 20px; }
     nav { gap: 2px; }
@@ -1081,9 +1056,9 @@ a:focus-visible, button:focus-visible {
         animation-iteration-count: 1 !important;
     }
 }
-
-
-
+​
+​
+​
 /* Team portraits: show the complete original photo without cropping. */
 #governanceGrid .person img {
     display: block;
@@ -1166,16 +1141,16 @@ a:focus-visible, button:focus-visible {
     #teamPhotoViewer .viewer-toolbar { gap: 6px; }
     #teamPhotoViewer .viewer-toolbar button { padding: 8px 11px; }
 }
-
+​
 </style>
   
 <link rel="icon" type="image/png" href="logo.png">
   
 </head>
   
-
+​
 <body>
-
+​
 <header>
     <div class="nav-container">
         <a href="#home" class="brand">
@@ -1185,9 +1160,9 @@ a:focus-visible, button:focus-visible {
                 <small>Inclusive Financial Empowerment Initiative</small>
             </div>
         </a>
-
+​
         <button class="menu-button" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
-
+​
         <nav id="mainNav">
             <a href="#home" onclick="closeMenu()">Home</a>
             <a href="#about" onclick="closeMenu()">About</a>
@@ -1196,29 +1171,27 @@ a:focus-visible, button:focus-visible {
             <a href="#activities" onclick="closeMenu()">Activities</a>
             <a href="#services" onclick="closeMenu()">Services</a>
             <a href="#governance" onclick="closeMenu()">Governance</a>
-            <a href="#branches" onclick="closeMenu()">Branches</a>
             <a href="#contact" onclick="closeMenu()">Contact</a>
         </nav>
     </div>
 </header>
-
+​
 <main>
-
+​
 <section class="hero" id="home">
     <div class="hero-content">
         <span class="hero-label">FINANCIAL INCLUSION • ENTREPRENEURSHIP • DISABILITY INCLUSION</span>
-        <h1>Inclusive Financial Empowerment Initiative Sierra Leone (IFEI-SL)</h1>
-        <p><strong>Building Financially Empowered Communities</strong></p>
+        <h1>Building Financially Empowered Communities</h1>
         <p>
             Creating inclusive financial and economic opportunities for
             persons with disabilities, women, young entrepreneurs and
-            agribusiness farmers across Sierra Leone.
+            underserved communities across Sierra Leone.
         </p>
         <a href="#about" class="btn btn-gold">Discover IFEI-SL</a>
         <a href="#programmes" class="btn btn-outline">Explore Our Programmes</a>
     </div>
 </section>
-
+​
 <section class="section" id="about">
     <div class="container about-grid">
         <div>
@@ -1229,17 +1202,17 @@ a:focus-visible, button:focus-visible {
                 Sierra Leone-based initiative focused on inclusive
                 financial empowerment, entrepreneurship and sustainable
                 livelihoods.
-
+​
                 IFEI gives particular attention to persons with
                 disabilities, women, youth, low-income households,
                 vulnerable communities and small-scale entrepreneurs.
-
+​
                 Our approach goes beyond short-term credit by combining
                 financial literacy, savings, entrepreneurship, productive
                 assets, mentorship, market linkages and follow-up support.
             </p>
         </div>
-
+​
         <div class="about-panel">
             <h3>Our Commitment</h3>
             <p>
@@ -1256,7 +1229,7 @@ a:focus-visible, button:focus-visible {
         </div>
     </div>
 </section>
-
+​
 <section class="section" id="impactSection" hidden>
     <div class="container">
         <div class="section-heading">
@@ -1266,14 +1239,14 @@ a:focus-visible, button:focus-visible {
         <p id="impactText" style="white-space:pre-line;max-width:850px;margin:auto;text-align:center;"></p>
     </div>
 </section>
-
+​
 <section class="section vision-mission" id="vision">
     <div class="container">
         <div class="section-heading">
             <span>OUR DIRECTION</span>
             <h2>Vision & Mission</h2>
         </div>
-
+​
         <div class="vm-grid">
             <div class="vm-card">
                 <h3>Our Vision</h3>
@@ -1285,7 +1258,7 @@ a:focus-visible, button:focus-visible {
                     resources and sustainable livelihoods.
                 </p>
             </div>
-
+​
             <div class="vm-card">
                 <h3>Our Mission</h3>
                 <p id="missionText">
@@ -1300,7 +1273,7 @@ a:focus-visible, button:focus-visible {
         </div>
     </div>
 </section>
-
+​
 <section class="section" id="programmes">
     <div class="container">
         <div class="section-heading">
@@ -1312,9 +1285,9 @@ a:focus-visible, button:focus-visible {
                 participation.
             </p>
         </div>
-
+​
         <div class="program-grid" id="programGrid">
-
+​
             <div class="program-card">
                 <div class="program-icon">💰</div>
                 <h3>Financial Inclusion & Literacy</h3>
@@ -1323,7 +1296,7 @@ a:focus-visible, button:focus-visible {
                     awareness and appropriate access to financial services.
                 </p>
             </div>
-
+​
             <div class="program-card">
                 <div class="program-icon">🏦</div>
                 <h3>Savings & Appropriate Finance</h3>
@@ -1332,7 +1305,7 @@ a:focus-visible, button:focus-visible {
                     financing pathways for viable activities.
                 </p>
             </div>
-
+​
             <div class="program-card">
                 <div class="program-icon">📈</div>
                 <h3>SME & Entrepreneurship Development</h3>
@@ -1341,7 +1314,7 @@ a:focus-visible, button:focus-visible {
                     marketing, customer management and coaching.
                 </p>
             </div>
-
+​
             <div class="program-card">
                 <div class="program-icon">🛠️</div>
                 <h3>Livelihoods & Productive Assets</h3>
@@ -1351,7 +1324,7 @@ a:focus-visible, button:focus-visible {
                     income-generating activities.
                 </p>
             </div>
-
+​
             <div class="program-card">
                 <div class="program-icon">♿</div>
                 <h3>Disability-Inclusive Economic Empowerment</h3>
@@ -1360,7 +1333,7 @@ a:focus-visible, button:focus-visible {
                     to economic participation.
                 </p>
             </div>
-
+​
             <div class="program-card">
                 <div class="program-icon">🌐</div>
                 <h3>Digital & Market Linkages</h3>
@@ -1369,11 +1342,11 @@ a:focus-visible, button:focus-visible {
                     communication, market connections and partnerships.
                 </p>
             </div>
-
+​
         </div>
     </div>
 </section>
-
+​
 <section class="section services" id="services">
     <div class="container">
         <div class="section-heading">
@@ -1385,9 +1358,9 @@ a:focus-visible, button:focus-visible {
                 business support.
             </p>
         </div>
-
+​
         <div class="service-grid">
-
+​
             <div class="service-card">
                 <h3>Financial Literacy</h3>
                 <p>
@@ -1395,7 +1368,7 @@ a:focus-visible, button:focus-visible {
                     and financial decision-making.
                 </p>
             </div>
-
+​
             <div class="service-card">
                 <h3>Savings Support</h3>
                 <p>
@@ -1403,7 +1376,7 @@ a:focus-visible, button:focus-visible {
                     financial planning.
                 </p>
             </div>
-
+​
             <div class="service-card">
                 <h3>Appropriate Financing Pathways</h3>
                 <p>
@@ -1412,7 +1385,7 @@ a:focus-visible, button:focus-visible {
                     and available resources.
                 </p>
             </div>
-
+​
             <div class="service-card">
                 <h3>Business Development</h3>
                 <p>
@@ -1420,7 +1393,7 @@ a:focus-visible, button:focus-visible {
                     and enterprise coaching.
                 </p>
             </div>
-
+​
             <div class="service-card">
                 <h3>Productive Assets</h3>
                 <p>
@@ -1428,7 +1401,7 @@ a:focus-visible, button:focus-visible {
                     equipment and assistive devices.
                 </p>
             </div>
-
+​
             <div class="service-card">
                 <h3>Mentorship & Market Connections</h3>
                 <p>
@@ -1436,9 +1409,9 @@ a:focus-visible, button:focus-visible {
                     and market linkages.
                 </p>
             </div>
-
+​
         </div>
-
+​
         <div class="notice">
             <strong>Important:</strong>
             Specific financing, grants, loans and other forms of support
@@ -1448,7 +1421,7 @@ a:focus-visible, button:focus-visible {
         </div>
     </div>
 </section>
-
+​
 <section class="section pathway">
     <div class="container">
         <div class="section-heading">
@@ -1459,7 +1432,7 @@ a:focus-visible, button:focus-visible {
                 mentorship, productive resources and opportunities.
             </p>
         </div>
-
+​
         <div class="pathway-steps">
             <div class="step">
                 <strong>01</strong>
@@ -1488,7 +1461,7 @@ a:focus-visible, button:focus-visible {
         </div>
     </div>
 </section>
-
+​
 <section class="section services" id="activities">
     <div class="container">
         <div class="section-heading">
@@ -1505,7 +1478,7 @@ a:focus-visible, button:focus-visible {
                     <p>Listening to communities, identifying barriers to economic participation and understanding the priorities of underserved people.</p>
                 </div>
             </article>
-
+​
             <article class="activity-card">
                 <div class="activity-placeholder" aria-hidden="true">📚</div>
                 <div class="activity-card-content">
@@ -1514,7 +1487,7 @@ a:focus-visible, button:focus-visible {
                     <p>Promoting practical knowledge about budgeting, savings, responsible borrowing and informed financial decisions.</p>
                 </div>
             </article>
-
+​
             <article class="activity-card">
                 <div class="activity-placeholder" aria-hidden="true">🌱</div>
                 <div class="activity-card-content">
@@ -1527,7 +1500,7 @@ a:focus-visible, button:focus-visible {
         <p class="activities-note">These cards describe IFEI-SL's programme focus areas. Photos, videos and reports of completed activities will be added when they are available.</p>
     </div>
 </section>
-
+​
 <section class="section" id="governance">
     <div class="container">
         <div class="section-heading">
@@ -1539,46 +1512,46 @@ a:focus-visible, button:focus-visible {
                 delivery.
             </p>
         </div>
-
+​
         <div class="governance-grid" id="governanceGrid">
-
+​
             <div class="person">
                 <h3>Alhaji Alpha Kamara</h3>
                 <p>Executive Director / Board Chairperson</p>
             </div>
-
+​
             <div class="person">
                 <h3>Musa Yakub Sesay</h3>
                 <p>Programme Manager</p>
             </div>
-
+​
             <div class="person">
                 <h3>Fatmata Koroma</h3>
                 <p>Head of Finance</p>
             </div>
-
+​
             <div class="person">
                 <h3>Fatmata Boima Kamara</h3>
                 <p>Board Member</p>
             </div>
-
+​
             <div class="person">
                 <h3>Kadiatu Conteh</h3>
                 <p>Board Member</p>
             </div>
-
+​
             <div class="person">
                 <h3>Osman Kamara</h3>
                 <p>Board Member</p>
             </div>
-
+​
             <div class="person">
                 <h3>Saidu Abdulai Sesay</h3>
                 <p>Secretary to the Board</p>
             </div>
-
+​
         </div>
-
+​
         <div class="notice">
             <strong>Our operating principles:</strong>
             Transparency, accountability, non-discrimination,
@@ -1587,14 +1560,14 @@ a:focus-visible, button:focus-visible {
         </div>
     </div>
 </section>
-
+​
 <section class="section partnership">
     <div class="container partnership-content">
         <div class="section-heading">
             <span>WORKING TOGETHER</span>
             <h2>Partnerships & Collaboration</h2>
         </div>
-
+​
         <p>
             IFEI is building relationships with complementary
             organisations and stakeholders to advance financial
@@ -1602,39 +1575,21 @@ a:focus-visible, button:focus-visible {
             disability inclusion, livelihoods, skills development
             and digital financial literacy.
         </p>
-
+​
         <br>
-
+​
         <p>
             A key partnership process is the Memorandum of Understanding
             with the African Youth with Disabilities Network – Sierra
             Leone (AYwDN-SL).
         </p>
-
+​
         <br>
-
+​
         <a href="#contact" class="btn btn-gold">Partner With IFEI</a>
     </div>
 </section>
-
-<section class="section branches-section" id="branches">
-    <div class="container">
-        <div class="section-heading">
-            <span>WHERE WE WORK</span>
-            <h2>Our Branches</h2>
-            <p>Find information about IFEI-SL branch locations.</p>
-        </div>
-
-        <div class="branch-grid">
-            <article class="branch-card">
-                <h3>Makeni Branch</h3>
-                <p><strong>Location:</strong> Makeni, Bombali District, Sierra Leone</p>
-            </article>
-
-        </div>
-    </div>
-</section>
-
+​
 <section class="section contact" id="contact">
     <div class="container">
         <div class="section-heading">
@@ -1645,18 +1600,24 @@ a:focus-visible, button:focus-visible {
                 partnerships and inclusive economic empowerment.
             </p>
         </div>
-
+​
         <div class="contact-grid">
-
+​
             <div class="contact-card">
-                <h3>📍 Office Address</h3>
+                <h3>📍 Head Office – Freetown</h3>
                 <p>
                     439A Main Bai Bureh Road,<br>
                     Allen Town Market,<br>
                     Freetown, Sierra Leone.
                 </p>
+                <br>
+                <h3>📍 Makeni Branch</h3>
+                <p>
+                    Martin Bangura Streets,<br>
+                    Makeni, Sierra Leone.
+                </p>
             </div>
-
+​
             <div class="contact-card">
                 <h3>✉ Email Address</h3>
                 <p>
@@ -1665,7 +1626,7 @@ a:focus-visible, button:focus-visible {
                     </a>
                 </p>
             </div>
-
+​
             <div class="contact-card">
                 <h3>☎ Telephone</h3>
                 <p>
@@ -1674,13 +1635,13 @@ a:focus-visible, button:focus-visible {
                     <a href="tel:+23276724566">+232 76 724 566</a>
                 </p>
             </div>
-
+​
         </div>
     </div>
 </section>
-
+​
 </main>
-
+​
 <footer>
     <p><strong>IFEI-SL</strong></p>
     <p>Inclusive Financial Empowerment Initiative – Sierra Leone</p>
@@ -1696,29 +1657,29 @@ a:focus-visible, button:focus-visible {
     <br>
     <p>© <span id="year"></span> IFEI-SL. All Rights Reserved.</p>
 </footer>
-
+​
 <script>
 function toggleMenu() {
     document.getElementById("mainNav").classList.toggle("open");
 }
-
+​
 function closeMenu() {
     document.getElementById("mainNav").classList.remove("open");
 }
-
+​
 document.getElementById("year").textContent = new Date().getFullYear();
-
+​
 /* Public website connection: reads only published/active information. */
 const IFEI_SUPABASE_URL = "https://nmpvnkaqwxguawtfihbn.supabase.co";
 const IFEI_SUPABASE_KEY = "sb_publishable_o4d13162GL5Sp-ntv73YJA_PWI9IPE5";
 const ifeiDb = window.supabase.createClient(IFEI_SUPABASE_URL, IFEI_SUPABASE_KEY);
-
+​
 function contentText(value) {
     if (value === null || value === undefined) return "";
     if (typeof value === "object" && value.text !== undefined) return String(value.text || "");
     return String(value);
 }
-
+​
 function safeWebUrl(value) {
     if (!value) return "";
     try {
@@ -1728,33 +1689,33 @@ function safeWebUrl(value) {
         return "";
     }
 }
-
+​
 async function loadSiteContent() {
     const { data, error } = await ifeiDb
         .from("ifei_site_content")
         .select("content_key, content_value")
         .in("content_key", ["about_us", "vision", "mission", "impact"]);
-
+​
     if (error) {
         console.warn("IFEI website content could not be loaded:", error.message);
         return;
     }
-
+​
     const values = {};
     (data || []).forEach(item => {
         values[item.content_key] = contentText(item.content_value);
     });
-
+​
     if (values.about_us) document.getElementById("aboutText").textContent = values.about_us;
     if (values.vision) document.getElementById("visionText").textContent = values.vision;
     if (values.mission) document.getElementById("missionText").textContent = values.mission;
-
+​
     if (values.impact) {
         document.getElementById("impactText").textContent = values.impact;
         document.getElementById("impactSection").hidden = false;
     }
 }
-
+​
 function programmeIcon(programme) {
     const text = ((programme.slug || "") + " " + (programme.title || "")).toLowerCase();
     if (text.includes("financial inclusion") || text.includes("literacy")) return "💰";
@@ -1765,40 +1726,40 @@ function programmeIcon(programme) {
     if (text.includes("digital") || text.includes("market")) return "🌐";
     return "💼";
 }
-
+​
 async function loadProgrammes() {
     const { data, error } = await ifeiDb
         .from("ifei_programmes")
         .select("slug, title, description, image_url, additional_text, display_order, is_active")
         .eq("is_active", true)
         .order("display_order", { ascending: true });
-
+​
     if (error) {
         console.warn("IFEI programmes could not be loaded; showing the built-in programme list:", error.message);
         return;
     }
-
+​
     if (!data || data.length === 0) return;
-
+​
     const grid = document.getElementById("programGrid");
     grid.replaceChildren();
-
+​
     data.forEach(programme => {
         const card = document.createElement("div");
         card.className = "program-card";
-
+​
         const icon = document.createElement("div");
         icon.className = "program-icon";
         icon.textContent = programmeIcon(programme);
-
+​
         const title = document.createElement("h3");
         title.textContent = programme.title || "Programme";
-
+​
         // Keep the original programme description unchanged.
         const description = document.createElement("p");
         description.className = "program-description";
         description.textContent = programme.description || "";
-
+​
         // Display the programme image separately when one has been saved.
         const imageUrl = safeWebUrl(programme.image_url);
         if (imageUrl) {
@@ -1810,9 +1771,9 @@ async function loadProgrammes() {
             image.onerror = () => image.remove();
             card.appendChild(image);
         }
-
+​
         card.append(icon, title, description);
-
+​
         // Additional information is shown underneath the original description.
         if (programme.additional_text && String(programme.additional_text).trim()) {
             const additional = document.createElement("p");
@@ -1820,15 +1781,15 @@ async function loadProgrammes() {
             additional.textContent = programme.additional_text;
             card.appendChild(additional);
         }
-
+​
         grid.appendChild(card);
     });
 }
-
+​
 function addTeamMemberCard(grid, member) {
     const card = document.createElement("div");
     card.className = "person";
-
+​
     const photoUrl = safeWebUrl(member.photo_url);
     if (photoUrl) {
         const photo = document.createElement("img");
@@ -1837,44 +1798,44 @@ function addTeamMemberCard(grid, member) {
         photo.loading = "lazy";
         card.appendChild(photo);
     }
-
+​
     const name = document.createElement("h3");
     name.textContent = member.name || "";
-
+​
     const position = document.createElement("p");
     position.textContent = member.position || "";
-
+​
     card.append(name, position);
-
+​
     if (member.bio) {
         const bio = document.createElement("p");
         bio.style.color = "var(--text)";
         bio.textContent = member.bio;
         card.appendChild(bio);
     }
-
+​
     grid.appendChild(card);
 }
-
+​
 async function loadTeam() {
     const { data, error } = await ifeiDb
         .from("ifei_team_members")
         .select("name, position, bio, photo_url, display_order, is_active")
         .eq("is_active", true)
         .order("display_order", { ascending: true });
-
+​
     if (error) {
         console.warn("IFEI team members could not be loaded; showing the built-in team list:", error.message);
         return;
     }
-
+​
     if (!data || data.length === 0) return;
-
+​
     const grid = document.getElementById("governanceGrid");
     grid.replaceChildren();
     data.forEach(member => addTeamMemberCard(grid, member));
 }
-
+​
 function youtubeEmbedUrl(value) {
     const url = safeWebUrl(value);
     if (!url) return "";
@@ -1895,15 +1856,15 @@ function youtubeEmbedUrl(value) {
         return "";
     }
 }
-
+​
 function addActivityCard(grid, activity) {
     const card = document.createElement("article");
     card.className = "activity-card";
-
+​
     const type = (activity.activity_type || "Update").toLowerCase();
     const imageUrl = safeWebUrl(activity.image_url);
     const videoUrl = safeWebUrl(activity.video_url);
-
+​
     if (type === "photo" && imageUrl) {
         const image = document.createElement("img");
         image.src = imageUrl;
@@ -1944,14 +1905,14 @@ function addActivityCard(grid, activity) {
         placeholder.textContent = type === "video" ? "▶" : "IFEI-SL";
         card.appendChild(placeholder);
     }
-
+​
     const content = document.createElement("div");
     content.className = "activity-card-content";
-
+​
     const title = document.createElement("h3");
     title.textContent = activity.title || "IFEI-SL Update";
     content.appendChild(title);
-
+​
     if (activity.activity_date) {
         const date = document.createElement("p");
         date.className = "activity-date";
@@ -1961,13 +1922,13 @@ function addActivityCard(grid, activity) {
             : parsedDate.toLocaleDateString();
         content.appendChild(date);
     }
-
+​
     if (activity.description) {
         const description = document.createElement("p");
         description.textContent = activity.description;
         content.appendChild(description);
     }
-
+​
     if (type === "video" && videoUrl && !youtubeEmbedUrl(videoUrl) && !/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)) {
         const link = document.createElement("a");
         link.href = videoUrl;
@@ -1977,30 +1938,30 @@ function addActivityCard(grid, activity) {
         link.style.color = "var(--green)";
         content.appendChild(link);
     }
-
+​
     card.appendChild(content);
     grid.appendChild(card);
 }
-
+​
 async function loadActivities() {
     const { data, error } = await ifeiDb
         .from("ifei_activities")
         .select("title, activity_type, description, image_url, video_url, activity_date")
         .eq("is_published", true)
         .order("activity_date", { ascending: false });
-
+​
     if (error) {
         console.warn("IFEI activities could not be loaded:", error.message);
         return;
     }
-
+​
     const grid = document.getElementById("activitiesGrid");
     if (!data || data.length === 0) return;
-
+​
     grid.replaceChildren();
     data.forEach(activity => addActivityCard(grid, activity));
 }
-
+​
 async function loadPublicWebsiteData() {
     await Promise.allSettled([
         loadSiteContent(),
@@ -2009,12 +1970,12 @@ async function loadPublicWebsiteData() {
         loadActivities()
     ]);
 }
-
+​
 loadPublicWebsiteData();
 </script>
-
-
-
+​
+​
+​
 <div id="teamPhotoViewer" role="dialog" aria-modal="true" aria-label="Team member photo viewer">
     <div class="viewer-panel">
         <div class="viewer-toolbar">
@@ -2038,7 +1999,7 @@ loadPublicWebsiteData();
     const caption = document.getElementById('teamPhotoCaption');
     let zoom = 1;
     let previousFocus = null;
-
+​
     function updateZoom() {
         largeImage.style.transform = `scale(${zoom})`;
         zoomLevel.textContent = `${Math.round(zoom * 100)}%`;
@@ -2087,6 +2048,7 @@ loadPublicWebsiteData();
     }, { passive: false });
 })();
 </script>
-
+​
 </body>
 </html>
+​
